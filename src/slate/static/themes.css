@@ -1,0 +1,51 @@
+/* The themes. Each layer has its own shade, from back to front:
+     --bar     top bar                 --raised  menus, settings, fields
+     --bg      behind the columns      --sheet   the page a document is read on
+     --lane    a column                --code    code in a document
+     --card    a card
+   A new theme is a block here plus a choice in index.html. `data-theme` also works on
+   part of a page; the previews in the settings use that. */
+:root, [data-theme="slate"] {
+  color-scheme: dark;
+  --bar: #162025; --bg: #243137; --lane: #31434b; --card: #475d67; --raised: #384b54;
+  --line: #587079; --ink: #f0f4f2; --dim: #c9d5d8; --accent: #f0d27a; --on-accent: #2b2408;
+  --sheet: #1d282d; --code: #2d3c43; --link: #8ccbe8; --error: #ffb9ae;
+  --researching: #6db3f2; --researched: #4fd1c5; --draft: #f2a065; --approved: #7fd188;
+  --finished: #9fb0b5;
+}
+[data-theme="graphite"] {
+  --bar: #101113; --bg: #1c1d20; --lane: #292b2f; --card: #3b3e45; --raised: #313339;
+  --line: #50535c; --ink: #efeff2; --dim: #bcbec6; --accent: #b09cff; --on-accent: #17121f;
+  --sheet: #1c1d20; --code: #2c2e33; --link: #b9a8ff;
+}
+[data-theme="midnight"] {
+  --bar: #0c1222; --bg: #161f35; --lane: #222d4a; --card: #34436a; --raised: #2a3659;
+  --line: #4a5a87; --ink: #ecf0fb; --dim: #bcc6e0; --accent: #ffc56e; --on-accent: #2b1c04;
+  --sheet: #151d31; --code: #232e4b; --link: #86cdf5;
+}
+[data-theme="pine"] {
+  --bar: #0d1a15; --bg: #182b23; --lane: #244035; --card: #375a4c; --raised: #2c4a3e;
+  --line: #4f7565; --ink: #eef5f1; --dim: #c0d2c9; --accent: #f3bb7f; --on-accent: #2c1a06;
+  --sheet: #172821; --code: #243c32; --link: #98dbbd;
+}
+[data-theme="chalk"], [data-theme="sand"], [data-theme="lilac"] {
+  color-scheme: light;
+  --on-accent: #ffffff; --error: #a3241b;
+  --researching: #2372c4; --researched: #0b7d73; --draft: #b8570f; --approved: #23803a;
+  --finished: #6c797e;
+}
+[data-theme="chalk"] {
+  --bar: #b9c9ce; --bg: #e6ecee; --lane: #d0dbde; --card: #f8fafa; --raised: #f8fafa;
+  --line: #a9babf; --ink: #1b272c; --dim: #44545a; --accent: #0f5f86;
+  --sheet: #f8fafa; --code: #e1e9eb; --link: #0f5f86;
+}
+[data-theme="sand"] {
+  --bar: #d9c6a3; --bg: #f1e9da; --lane: #e3d5bb; --card: #fcf8f0; --raised: #fcf8f0;
+  --line: #c5b28d; --ink: #2d261b; --dim: #5e523c; --accent: #8a4512;
+  --sheet: #fcf8f0; --code: #efe5d2; --link: #8a4512;
+}
+[data-theme="lilac"] {
+  --bar: #c6bde6; --bg: #eeebf8; --lane: #dbd5f0; --card: #fbfaff; --raised: #fbfaff;
+  --line: #b5abd9; --ink: #221d38; --dim: #524a70; --accent: #5a3fc0;
+  --sheet: #fbfaff; --code: #ebe7f7; --link: #5a3fc0;
+}

@@ -1,0 +1,24 @@
+# systemd user service: keeps the board running, also after a reboot.
+#
+#   systemctl --user enable --now "$PWD/slate.service"   # from the repo root
+#   loginctl enable-linger "$USER"                       # start at boot, without logging in
+#
+#   systemctl --user status slate      # is it up?
+#   journalctl --user -u slate -f      # its output
+#   systemctl --user restart slate     # after changing the Python code (not config.yaml)
+#
+# Assumes the repo at ~/workspace/projects/slate; edit both paths below if it lives
+# elsewhere. Uses the venv directly, so run `uv sync` once first.
+
+[Unit]
+Description=Slate, the board for markdown ideas
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/workspace/projects/slate
+ExecStart=%h/workspace/projects/slate/.venv/bin/slate
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

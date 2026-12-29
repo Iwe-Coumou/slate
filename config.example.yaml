@@ -1,0 +1,8 @@
+# Copy to config.yaml. Changes are picked up without a restart.
+projects:
+  - name: my-repo
+    path: ~/code/my-repo/docs/ideas
+
+# Other names Slate may be opened under, e.g. through `tailscale serve`.
+# Restart Slate after changing these.
+# hosts: [my-pc.my-tailnet.ts.net]

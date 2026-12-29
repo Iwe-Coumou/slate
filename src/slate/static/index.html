@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slate</title>
+<link rel="icon" href="/slate/static/icon.svg">
+<script src="/slate/static/theme.js"></script>
+<link rel="stylesheet" href="/slate/static/themes.css">
+<link rel="stylesheet" href="/slate/static/app.css">
+<script type="module" src="/slate/static/app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <button id="repo" type="button" popovertarget="repos" aria-label="Choose a repo">
+    <span id="repo-name"></span>
+    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>
+  </button>
+  <nav id="views" aria-label="Views"></nav>
+  <input id="filter" type="search" placeholder="Search" aria-label="Search">
+  <button id="open-note" type="button" class="button">Add to backlog</button>
+  <button id="open-settings" type="button" class="button">Settings</button>
+</header>
+<div id="repos" popover>
+  <nav id="repo-list" aria-label="Repos"></nav>
+  <button id="add-repo" type="button">Add a repo</button>
+</div>
+<div id="warnings"></div>
+<main id="main" tabindex="-1"></main>
+
+<p id="toast" role="status"></p>
+
+<dialog id="note" aria-labelledby="note-title">
+  <form class="window" id="note-form">
+    <header><h1 id="note-title">Add to backlog</h1>
+      <button id="close-note" type="button" class="button">Cancel</button></header>
+    <label>Idea <textarea id="note-text" rows="4" required></textarea></label>
+    <label>Group <select id="note-group"></select></label>
+    <p id="note-error" class="error" role="alert"></p>
+    <button type="submit" class="button primary">Add to backlog</button>
+  </form>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="window">
+    <header><h1 id="settings-title">Settings</h1>
+      <button id="close-settings" type="button" class="button">Close</button></header>
+    <section>
+      <h2>Your repos</h2>
+      <ul id="shown" class="rows"></ul>
+      <p id="shown-none" class="quiet" hidden>None yet.</p>
+      <p class="quiet">Removing a repo only takes it off this page. Its files stay as they are.</p>
+    </section>
+    <section>
+      <h2>Add a repo</h2>
+      <form id="add">
+        <label>Folder <input id="add-folder" required placeholder="~/code/my-repo" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+        <label>Name <input id="add-name" placeholder="Same as the folder" autocomplete="off"></label>
+        <button type="submit" class="button primary">Add repo</button>
+      </form>
+      <p id="add-error" class="error" role="alert"></p>
+      <div id="nearby-part" hidden>
+        <h3>Next to your other repos</h3>
+        <ul id="nearby" class="rows"></ul>
+      </div>
+    </section>
+    <section>
+      <h2>Theme</h2>
+      <form name="look">
+        <h3>Dark</h3>
+        <div class="themes">
+          <label><input type="radio" name="theme" value="slate"><span class="preview" data-theme="slate"><i></i><i></i></span><span>Slate</span></label>
+          <label><input type="radio" name="theme" value="graphite"><span class="preview" data-theme="graphite"><i></i><i></i></span><span>Graphite</span></label>
+          <label><input type="radio" name="theme" value="midnight"><span class="preview" data-theme="midnight"><i></i><i></i></span><span>Midnight</span></label>
+          <label><input type="radio" name="theme" value="pine"><span class="preview" data-theme="pine"><i></i><i></i></span><span>Pine</span></label>
+        </div>
+        <h3>Light</h3>
+        <div class="themes">
+          <label><input type="radio" name="theme" value="chalk"><span class="preview" data-theme="chalk"><i></i><i></i></span><span>Chalk</span></label>
+          <label><input type="radio" name="theme" value="sand"><span class="preview" data-theme="sand"><i></i><i></i></span><span>Sand</span></label>
+          <label><input type="radio" name="theme" value="lilac"><span class="preview" data-theme="lilac"><i></i><i></i></span><span>Lilac</span></label>
+        </div>
+        <label class="system"><input type="radio" name="theme" value="system">Same as system (Slate or Chalk)</label>
+      </form>
+    </section>
+  </div>
+</dialog>
+</body>
+</html>
