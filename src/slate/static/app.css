@@ -138,14 +138,25 @@ mark { background: var(--accent); color: var(--on-accent); border-radius: 2px; }
 .activity { max-width: 1100px; padding: 4px 28px 48px; }
 .activity h2 { margin: 0; padding: 8px 0; font-size: 1.05rem; border-bottom: 2px solid var(--line); }
 .activity section { margin-bottom: 32px; }
-.activity .row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 4px 28px;
-  padding: 12px 0; border-bottom: 1px solid var(--lane); }
+.activity .row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 4px 16px;
+  padding: 10px 0; border-bottom: 1px solid var(--lane); }
 .activity .what a { font-weight: 650; color: var(--ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
 .activity .what small { display: block; }
-.activity .text { font-size: .95rem; }
-.activity .text.short { max-height: 7.5em; }
-.activity .text ~ .text { margin-top: 10px; }
-.activity .text a, .activity .text + button { color: var(--accent); }
+/* one line per entry, until it is opened */
+.entry { position: relative; padding: 3px 8px 3px 26px; border-radius: 5px; font-size: .95rem; }
+.entry .text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1;
+  max-height: 1.6em; overflow: hidden; }
+.entry .text > :first-child { margin-top: 0; }
+.entry.open .text { display: block; max-height: none; }
+.entry.open { padding-bottom: 10px; }
+.entry.long { cursor: pointer; }
+.entry.long:hover { background: var(--lane); }
+.entry a { color: var(--accent); }
+.entry button { position: absolute; left: 3px; top: 5px; width: 20px; height: 20px; padding: 0;
+  border: 0; border-radius: 4px; background: none; }
+.entry button::before { content: ""; position: absolute; left: 5px; top: 6px; width: 6px; height: 6px;
+  border: solid var(--dim); border-width: 0 2px 2px 0; rotate: -45deg; }
+.entry.open button::before { left: 7px; top: 4px; rotate: 45deg; }
 
 .empty { max-width: 60ch; padding: 40px 28px; }
 .empty h1 { margin: 0 0 8px; font-size: 1.4rem; }

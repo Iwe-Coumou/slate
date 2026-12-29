@@ -316,6 +316,8 @@ function card(idea) {
   return node;
 }
 
+const opened = new Set();   // log lines the user opened on the activity page
+
 function drawActivity() {
   const want = wanted(), y = scrollY;
   const days = new Map();   // date -> idea -> its lines
@@ -325,7 +327,7 @@ function drawActivity() {
     if (!days.has(e.date)) days.set(e.date, new Map());
     const ideas = days.get(e.date), key = `${e.project}/${e.idea}`;
     if (!ideas.has(key)) ideas.set(key, { ...e, lines: [] });
-    ideas.get(key).lines.push(line);
+    ideas.get(key).lines.push(el("div", { class: "entry", "data-key": `${key} ${e.date} ${e.html}` }, line));
     fixLinks(line, e.project, board.project === e.project ? board.ideas : []);
   }
   const older = el("button", { type: "button", class: "button", onclick: () => {
@@ -341,8 +343,29 @@ function drawActivity() {
     days.size ? null : el("p", { class: "quiet" }, want ? "Nothing matches the search."
       : `No log lines in the last ${activity.days} days.`),
     activity.more ? older : null));
-  for (const box of main.querySelectorAll(".text")) shorten(box);
+  // Measure all first, then change: faster than taking turns.
+  const long = [...main.querySelectorAll(".entry")].filter((n) => n.firstChild.scrollHeight > n.firstChild.clientHeight + 4);
+  for (const node of long) foldable(node, want !== "");
   scrollTo(0, y);
+}
+
+// An entry shows its first line; a click on it, or its button, opens the rest.
+function foldable(node, searching) {
+  const key = node.dataset.key;
+  const button = el("button", { type: "button", "aria-label": "Show the whole entry" });
+  const set = (open) => {
+    node.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", String(open));
+  };
+  node.classList.add("long");
+  node.prepend(button);
+  set(searching || opened.has(key));
+  node.addEventListener("click", (event) => {
+    if (event.target.closest("a") || String(getSelection())) return;   // following a link, copying text
+    const open = !node.classList.contains("open");
+    if (open) opened.add(key); else opened.delete(key);
+    set(open);
+  });
 }
 
 function longDay(iso) {
